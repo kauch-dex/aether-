@@ -1,0 +1,16 @@
+appId: com.aetherweather.app
+productName: Aether Weather
+directories:
+  output: releases/windows
+files:
+  - desktop/**
+  - dist/**
+  - '!dist/downloads/**'
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

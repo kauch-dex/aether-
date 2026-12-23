@@ -1,0 +1,5 @@
+{
+  "appId": "com.aetherweather.app",
+  "appName": "Aether Weather",
+  "webDir": "dist"
+}

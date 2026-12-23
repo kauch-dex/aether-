@@ -1,0 +1,183 @@
+/* The final visual layer. Weather colors flow through the scene and surfaces. */
+:root {
+  --ridge-light: #82b8d4;
+  --ridge-mid: #467eaa;
+  --ridge-dark: #264f7e;
+  --glass-edge: rgba(198, 225, 255, .19);
+  --glow: #548ed0;
+  --panel-top: rgba(45, 66, 98, .78);
+  --panel-bottom: rgba(25, 41, 68, .88);
+}
+body[data-weather="cloud"] { --ridge-light:#99b8cc; --ridge-mid:#5a83a4; --ridge-dark:#365c7b; --glow:#638cbb; }
+body[data-weather="rain"] { --ridge-light:#829cb9; --ridge-mid:#4d698d; --ridge-dark:#304867; --glow:#536f9e; }
+body[data-weather="storm"] { --ridge-light:#9298bd; --ridge-mid:#585f91; --ridge-dark:#343c6d; --glow:#776baa; }
+body[data-weather="snow"] { --ridge-light:#c7dcea; --ridge-mid:#82a7c4; --ridge-dark:#537e9e; --glow:#729fc5; }
+body[data-weather="fog"] { --ridge-light:#b4c8d1; --ridge-mid:#7795a6; --ridge-dark:#4d697e; --glow:#69869a; }
+body[data-night="true"] {
+  --sky-top:#182344; --sky-mid:#354571; --sky-low:#7188b0;
+  --ridge-light:#647da5; --ridge-mid:#3c547b; --ridge-dark:#233653; --glow:#615eac;
+}
+body[data-night="true"][data-weather="rain"] { --sky-top:#192b48; --sky-mid:#354e6f; --sky-low:#7089a4; }
+body[data-night="true"][data-weather="storm"] { --sky-top:#211e42; --sky-mid:#413d70; --sky-low:#77779f; }
+body[data-night="true"][data-weather="snow"] { --sky-top:#283b60; --sky-mid:#526c93; --sky-low:#91abc5; }
+body {
+  background:
+    radial-gradient(ellipse 65% 40% at 6% 0%, color-mix(in srgb, var(--glow) 34%, #16233d), transparent 76%),
+    radial-gradient(ellipse 45% 45% at 100% 28%, #3b42635c, transparent 78%),
+    linear-gradient(155deg, #15233b, #101b30 55%, #11182b);
+  background-attachment: fixed;
+}
+.topbar {
+  background: rgba(17, 29, 49, .72);
+  border-bottom: 1px solid rgba(191, 217, 250, .13);
+  box-shadow: 0 8px 30px #07132624;
+  backdrop-filter: blur(24px);
+}
+.nav-wrap, .page { max-width: 1280px; }
+.brand { gap: 11px; }
+.brand-mark, .brand-mark svg { width: 44px; height: 44px; }
+.brand-name { display: grid; line-height: 1; }
+.brand-name small { margin-top: 4px; color: #a9c7e8; font-size: 8px; font-weight: 700; letter-spacing: .23em; }
+.main-nav { padding: 4px; gap: 3px; border: 1px solid #c6dfff1c; border-radius: 15px; background: #0c192c45; }
+.nav-item { border-radius: 11px; padding: 8px 13px; }
+.nav-item.active { background: linear-gradient(135deg, #709ee84a, #527cb52d); box-shadow: inset 0 1px 0 #ffffff20; }
+.search-trigger, .location-button { background: #94b8e617; border-color: #c5ddfa29; }
+.page { padding-top: 28px; }
+.page-heading { margin-bottom: 20px; }
+.page-heading h1 { font-size: clamp(34px, 4vw, 48px); }
+.updated { border-color: #b9d6f52b; background: #8daed119; box-shadow: inset 0 1px 0 #ffffff0d; }
+.hero {
+  min-height: 400px;
+  border-radius: 32px;
+  border-color: #d9efff70;
+  box-shadow: 0 22px 55px #050d224a, inset 0 1px 0 #ffffff55;
+}
+.hero::before {
+  z-index: -1;
+  background: linear-gradient(90deg, #102e5a86 0%, #17466e52 31%, transparent 63%);
+}
+.sky-scene { z-index: -2; }
+.hero-copy { padding: 34px 42px; max-width: 64%; }
+.hero-kicker { background: #ffffff24; border-color: #ffffff55; box-shadow: inset 0 1px 0 #ffffff22; }
+.city-line { margin-top: 18px; }
+.city-line h2 { font-size: clamp(32px, 3.5vw, 46px); }
+.temperature { font-size: clamp(88px, 9vw, 122px); line-height: .93; margin-top: 10px; }
+.condition { font-size: 23px; }
+.hero-meta { border-radius: 13px; background: #ffffff20; box-shadow: inset 0 1px 0 #ffffff25; }
+.save-button, .hero-coords { z-index: 2; }
+.hero-coords { background: #183a6166; }
+.hero-aside {
+  position: absolute; right: 22px; bottom: 20px; z-index: 2;
+  display: flex; align-items: center; gap: 8px;
+}
+.sun-event, .local-clock {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 11px; border: 1px solid #e2f2ff45; border-radius: 12px;
+  background: #17385c70; backdrop-filter: blur(16px);
+  color: #e4f0ff; font-size: 11px;
+}
+.sun-event svg { width: 17px; height: 17px; color: #ffda9d; }
+.sun-event strong { color: white; margin-left: 3px; font-weight: 650; }
+.local-clock { display: none; }
+.hero-aside:not(:has(.sun-event)) .local-clock { display: inline-flex; }
+.panel {
+  border: 1px solid var(--glass-edge);
+  background: linear-gradient(145deg, var(--panel-top), var(--panel-bottom));
+  box-shadow: 0 12px 32px #0613262b, inset 0 1px 0 #ffffff12;
+  border-radius: 25px;
+}
+.hourly-panel, .week-panel, .details-panel { padding: 23px 25px; }
+.section-title h2 { font-size: 21px; }
+.section-icon {
+  width: 42px; height: 42px; border-radius: 14px;
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.hourly-swiper .swiper-slide.hour-item {
+  height: 160px;
+  width: clamp(92px, 12%, 146px);
+  justify-content: flex-start;
+  padding: 13px 5px 37px;
+  gap: 5px;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #91b5e612, #7e9fc908);
+}
+.hourly-swiper .swiper-slide.hour-item.first {
+  background: linear-gradient(145deg, #6cb5ff45, #618ad32b);
+  border-color: #a5d7ff70;
+}
+.hourly-swiper .swiper-wrapper { position: relative; }
+.temperature-curve {
+  position: absolute;
+  left: 0; bottom: 5px;
+  height: 32px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px #8ebdff55);
+}
+.hour-time { font-size: 13px; }
+.hour-item strong { font-size: 19px; }
+.hour-date { font-size: 10px; }
+.lower-grid { gap: 20px; }
+.day-row { min-height: 53px; border-top-color: #c6dfff1c; }
+.range-track { height: 7px; background: #a8c4eb22; }
+.range-track span { background: linear-gradient(90deg, #70bfff, #aaaff5 55%, #ffd095); box-shadow: 0 0 10px #aabaff44; }
+.metric {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  padding: 13px 11px 18px;
+  background: #aac8ee0e;
+  border: 1px solid #c1d9ff20;
+  border-radius: 15px;
+}
+.metric.blue { --meter:#83c5ff; }
+.metric.cyan { --meter:#75e0db; }
+.metric.violet { --meter:#baa8ff; }
+.metric.amber { --meter:#ffd092; }
+.metric-icon { background: color-mix(in srgb, var(--meter) 16%, transparent); color: var(--meter); width: 34px; height: 34px; border-radius: 11px; }
+.metric-label { font-size: 12px; }
+.metric strong { font-size: 15px; }
+.metric strong { color: #f3f7ff; }
+.metric-meter { position: absolute; bottom: 7px; left: 12px; right: 12px; height: 3px; border-radius: 9px; background: #bcd6ff1c; overflow: hidden; }
+.metric-meter span { display: block; height: 100%; background: var(--meter); border-radius: inherit; opacity: .75; }
+.install-card {
+  border-radius: 23px;
+  background: radial-gradient(ellipse at 95% 0%, #a693e94d, transparent 55%),
+    linear-gradient(125deg, #3c4779db, #29476edb);
+}
+.install-button { border-color: #c4d5ff46; background: #b4c5ff24; }
+@media (max-width: 850px) {
+  .hero { min-height: 350px; }
+  .hero-copy { padding: 27px 30px; }
+  .hourly-panel, .week-panel, .details-panel { padding: 18px; }
+  .metric { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .brand-mark, .brand-mark svg { width: 35px; height: 35px; }
+  .brand { gap: 7px; }
+  .brand-name small { font-size: 7px; margin-top: 3px; }
+  .main-nav { padding: 2px; }
+  .nav-item { padding: 7px; }
+  .hero { min-height: 300px; border-radius: 23px; }
+  .hero-copy { padding: 19px 16px; max-width: 79%; }
+  .hero::before { background: linear-gradient(90deg, #142e598c, #183e6159 48%, transparent 85%); }
+  .city-line { margin-top: 10px; }
+  .city-line h2 { font-size: 25px; }
+  .temperature { font-size: 72px; margin-top: 6px; }
+  .condition { font-size: 17px; }
+  .hero-aside { right: 9px; bottom: 9px; }
+  .sun-event { display: none; }
+  .local-clock { display: inline-flex; padding: 5px 7px; font-size: 9px; }
+  .hourly-panel, .week-panel, .details-panel { padding: 15px; border-radius: 20px; }
+  .section-title h2 { font-size: 17px; }
+  .section-icon { width: 34px; height: 34px; border-radius: 11px; }
+  .hourly-swiper .swiper-slide.hour-item { width: 76px; height: 137px; padding: 10px 3px 33px; gap: 3px; border-radius: 14px; }
+  .hour-item strong { font-size: 17px; }
+  .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .metric { grid-template-columns: 30px minmax(0, 1fr); padding: 10px 8px 16px; gap: 6px; }
+  .metric-icon { width: 30px; height: 30px; }
+  .metric strong { font-size: 13px; }
+}

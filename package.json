@@ -1,0 +1,39 @@
+{
+  "name": "aura-weather",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "icons": "node scripts/icons.mjs",
+    "scenes": "node scripts/render-scenes.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "npm run build && node scripts/smoke-ui.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "build:windows": "npm run build && node scripts/windows-icon.mjs && electron-builder --win --dir && powershell -File scripts/build-windows-installer.ps1",
+    "build:android": "npm run build && cap sync android && node scripts/clean-android-downloads.mjs",
+    "open:android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/geolocation": "^9.0.1",
+    "daisyui": "^5.0.0",
+    "lucide": "^0.468.0",
+    "swiper": "^11.2.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "happy-dom": "^21.0.4",
+    "sharp": "^0.35.6",
+    "vite": "^7.0.0",
+    "vite-plugin-pwa": "^1.0.0"
+  },
+  "main": "desktop/main.cjs"
+}
